@@ -866,6 +866,7 @@ MonoBehaviour:
   appleLevel: 0
   combo: 0
   multiPoint: 1
+  isGameOver: 0
 --- !u!4 &647416622
 Transform:
   m_ObjectHideFlags: 0
@@ -2031,6 +2032,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 267a57394a66d3849a69730f9da59753, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  GameManager: {fileID: 647416621}
   applePrefab: {fileID: 6291326723627495194, guid: 6eade869a1508c14893f52c76e3705bf, type: 3}
   bombPrefab: {fileID: 8410751962004306883, guid: 1e0854cd39f139f44a4f2ebeaa46c278, type: 3}
   clockPrefab: {fileID: 1030003982485753358, guid: 92b3155fd064df046a7d8f6ce9b30d72, type: 3}

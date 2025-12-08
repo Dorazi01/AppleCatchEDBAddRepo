@@ -5,6 +5,8 @@ using Mono.Cecil.Cil;
 using UnityEngine.SceneManagement;
 public class GameDirector : MonoBehaviour
 {
+
+    
     GameObject generator;
 
 
@@ -41,10 +43,12 @@ public class GameDirector : MonoBehaviour
 
     int highScoreValue = 0; 
 
-    private bool isGameOver = false;
+    public bool isGameOver = false;
+
 
     void Start()
     {
+        Time.timeScale = originalTimeScale;
         this.timerText = GameObject.Find("Time");
         this.pointText = GameObject.Find("Point");
         this.generator = GameObject.Find("ItemGenerator");
@@ -113,25 +117,27 @@ if (this.time < 0 && !isGameOver) // isGameOver가 false일 때만 실행
     
     // 실행 후 플래그를 true로 변경하여 재실행 방지
     isGameOver = true; 
+    //Debug.Log("죽었으니 움직여선 안된다");
+    
 }
 #endregion
 
 
         else if (appleLevel <= 10)
         {
-            this.generator.GetComponent<ItemGenerator>().SetParameter(0.7f, -0.06f);
+            this.generator.GetComponent<ItemGenerator>().SetParameter(0.7f, -2f);
         }
         else if (appleLevel <= 20)
         {
-            this.generator.GetComponent<ItemGenerator>().SetParameter(0.5f, -0.05f);
+            this.generator.GetComponent<ItemGenerator>().SetParameter(0.5f, -3f);
         }
         else if (appleLevel <= 35)
         {
-            this.generator.GetComponent<ItemGenerator>().SetParameter(0.4f, -0.05f);
+            this.generator.GetComponent<ItemGenerator>().SetParameter(0.4f, -4f);
         }
         else 
         {
-            this.generator.GetComponent<ItemGenerator>().SetParameter(0.3f, -0.05f);
+            this.generator.GetComponent<ItemGenerator>().SetParameter(0.3f, -5f);
         }
 
         this.timerText.GetComponent<TextMeshProUGUI>().text = this.time.ToString("F1");
@@ -145,9 +151,13 @@ if (this.time < 0 && !isGameOver) // isGameOver가 false일 때만 실행
             slowTime -= Time.deltaTime;
             Time.timeScale = 0.5f; 
         }
-        else
+        else if (!isGameOver)
         {
             Time.timeScale = originalTimeScale;
+        }
+        else
+        {
+            Time.timeScale = 0f;
         }
 
 

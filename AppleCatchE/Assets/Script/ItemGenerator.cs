@@ -4,6 +4,7 @@ using static UnityEditor.Progress;
 
 public class ItemGenerator : MonoBehaviour
 {
+    public GameDirector GameManager;
     public GameObject applePrefab;
     public GameObject bombPrefab;
     public GameObject clockPrefab;
@@ -11,14 +12,13 @@ public class ItemGenerator : MonoBehaviour
 
     float span = 1.0f;
     float delta = 0;
-    float speed = -0.03f;
+    float speed = -2f;
 
-    int normalDropCount = 0; // 일반 아이템 드랍 카운트
-    int specialDropInterval = 0; // 다음 특별 아이템까지 남은 드랍 횟수
+    int normalDropCount = 0; 
+    int specialDropInterval = 0; 
 
     void Start()
     {
-        // 6~7 사이의 랜덤값으로 첫 특별 아이템 등장 간격 설정
         specialDropInterval = Random.Range(6, 8);
     }
 
@@ -30,13 +30,26 @@ public class ItemGenerator : MonoBehaviour
 
     void Update()
     {
+
+        if (GameManager.isGameOver)
+            return;
+        DropItem();
+    }
+
+
+
+
+
+
+    void DropItem()
+    {
         this.delta += Time.deltaTime;
         if (this.delta > this.span)
         {
             this.delta = 0;
             GameObject item = null;
 
-            // 특별 아이템 드랍 타이밍
+            
             if (normalDropCount >= specialDropInterval)
             {
                 if (Random.value < 0.5f)
@@ -50,11 +63,11 @@ public class ItemGenerator : MonoBehaviour
                     
                 }
                 normalDropCount = 0;
-                specialDropInterval = Random.Range(10,13); // 다음 특별 아이템까지 간격 재설정
+                specialDropInterval = Random.Range(10,13); 
             }
             else
             {
-                // 일반 아이템 드랍 풀: 사과 60%, 폭탄 40%
+                
                 int dice = Random.Range(1, 101); // 1~100
                 if (dice <= 60)
                     item = Instantiate(applePrefab);
